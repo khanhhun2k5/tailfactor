@@ -152,6 +152,7 @@ def direction_grid(structure, name):
 def real_factor():
     delta = table("e4_delta").query("variant == 'main' and exponent == 0.35")
     prediction, simulation = table("e4_prediction"), table("e4_simulation").query("kind == 'student'")
+    gaussian = table("e11_gaussian")
     fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 3.5), sharey=True)
     for ax, pair, method, title in zip(axes, ("pca", "loo"), ("pca_internal", "loo_internal"),
                                        ("PCA: internal minus external", "LOO: internal minus external mean")):
@@ -159,13 +160,16 @@ def real_factor():
         limit = prediction.g_quantile if pair == "pca" else prediction.g_loo_quantile
         ax.plot(prediction.p, limit, color=COLORS["reference"], lw=1.2, ls="--", label=r"Limit $G(\lambda)-1/2$")
         ax.plot(curve.p, curve.delta, color=COLORS["oracle"], marker="D", mfc="white", ms=4.5, lw=1.1,
-                label="Simulation, independent shocks")
+                label="Simulation, Student-t shocks")
+        control = gaussian[(gaussian["pair"] == pair) & (gaussian.delta > 0.0006)]
+        ax.plot(control.p, control.delta, color=COLORS["accent"], marker="^", mfc="white", ms=4.5, lw=1.1,
+                label="Simulation, Gaussian shocks")
         ax.errorbar(rows.p, rows.delta, yerr=(rows.delta - rows.low, rows.high - rows.delta), color=COLORS[method],
                     marker=MARKERS[method], ms=4.5, ls="", elinewidth=1.5, capsize=3, zorder=5,
                     label="HOSE stocks, 95% interval")
         plain_log_axis(ax, [3, 5, 10, 20, 30])
-        plain_log_axis(ax, [0.003, 0.01, 0.03, 0.1, 0.3], "y")
-        ax.set(xlim=(2.6, 35), ylim=(0.002, 0.5), title=title, xlabel="Number of stocks p in the group")
+        plain_log_axis(ax, [0.001, 0.003, 0.01, 0.03, 0.1, 0.3], "y")
+        ax.set(xlim=(2.6, 35), ylim=(0.0006, 0.5), title=title, xlabel="Number of stocks p in the group")
         ax.legend(loc="lower left")
     axes[0].set_ylabel(r"Increase in two-sided coefficient $\Delta(p)$")
     letter(axes)

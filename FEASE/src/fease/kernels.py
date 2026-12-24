@@ -17,11 +17,46 @@ def refine_order(column, initial):
 
 
 @njit(cache=True)
+def sort_values(values, order, ordered, keys, starts):
+    """Stable sort: a bucket pass on a bounded monotone map, then insertion to make the order exact."""
+    n, buckets = values.size, starts.size - 1
+    spread = 0.0
+    for t in range(n):
+        spread += abs(values[t])
+    spread = spread / n + 1e-300
+    half = 0.5 * buckets
+    for t in range(n):
+        keys[t] = np.int32((values[t] / (spread + abs(values[t])) + 1.0) * half)
+    starts[:] = 0
+    for t in range(n):
+        if keys[t] >= buckets:
+            keys[t] = buckets - 1
+        starts[keys[t] + 1] += 1
+    for b in range(buckets):
+        starts[b + 1] += starts[b]
+    for t in range(n):
+        slot = starts[keys[t]]
+        starts[keys[t]] += 1
+        order[slot] = t
+        ordered[slot] = values[t]
+    for position in range(1, n):
+        value = ordered[position]
+        if ordered[position - 1] > value:
+            row, slot = order[position], position - 1
+            while slot >= 0 and ordered[slot] > value:
+                ordered[slot + 1], order[slot + 1] = ordered[slot], order[slot]
+                slot -= 1
+            ordered[slot + 1], order[slot + 1] = value, row
+
+
+@njit(cache=True)
 def column_orders(data):
     n, p = data.shape
-    orders = np.empty((p, n), dtype=np.int64)
+    orders, order = np.empty((p, n), np.int64), np.empty(n, np.int32)
+    ordered, keys, starts = np.empty(n), np.empty(n, np.int32), np.empty(2 * n + 1, np.int32)
     for j in range(p):
-        orders[j] = np.argsort(data[:, j].copy(), kind="mergesort")
+        sort_values(data[:, j].copy(), order, ordered, keys, starts)
+        orders[j] = order
     return orders
 
 

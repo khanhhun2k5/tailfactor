@@ -5,6 +5,7 @@ import pandas as pd
 from numba import njit
 from scipy import stats
 
+from fease import fast
 from fease import kernels as K
 from fease.common import (BLOCK, Timer, generator, percentile_interval, run_parallel, save_summary, save_table,
                           tail_count)
@@ -18,15 +19,6 @@ EXPONENTS = (0.30, 0.35, 0.40)
 MAIN = EXPONENTS.index(0.35)
 N_SUBSETS = 500
 EXCLUDED = {"drop_PNJ_DGC": ("PNJ", "DGC"), "drop_DGC_POW": ("DGC", "POW")}
-
-
-@njit(cache=True)
-def residual_means(residual, orders, weights, ks):
-    scores = K.extremeness(residual, orders, weights)
-    out = np.empty(ks.size)
-    for m in range(ks.size):
-        out[m] = K.off_diagonal_mean(K.psi_from_orders(scores, orders, weights, ks[m]))
-    return out
 
 
 @njit(cache=True)
@@ -55,29 +47,6 @@ def subset_residuals(data, moment, members, others, weights):
             K.remove_score(inner, average, weights), inner, score, vector)
 
 
-@njit(cache=True)
-def subset_block(data, moment, start_orders, members, others, weights, ks):
-    out = np.zeros((4, ks.size))
-    parts = subset_residuals(data, moment, members, others, weights)
-    initial = np.empty((members.size, data.shape[0]), dtype=np.int64)
-    for a in range(members.size):
-        initial[a] = start_orders[members[a]]
-    out[0] = residual_means(parts[0], K.column_orders(parts[0]), weights, ks)
-    out[1] = residual_means(parts[1], K.refined_orders(parts[1], initial), weights, ks)
-    out[2] = residual_means(parts[2], K.column_orders(parts[2]), weights, ks)
-    out[3] = residual_means(parts[3], K.refined_orders(parts[3], initial), weights, ks)
-    return out
-
-
-def prepare(raw, weights):
-    used = weights > 0
-    weights = weights[used]
-    data = K.standardize(raw[used], weights)
-    moment = K.second_moment(data, weights)
-    start_orders = K.column_orders(K.pca_residual(data, weights)[0])
-    return data, moment, start_orders, weights, np.array([tail_count(weights.sum(), e) for e in EXPONENTS])
-
-
 def draw_subset(rng, sectors, size):
     names, counts = np.unique(sectors, return_counts=True)
     if size <= 10:
@@ -102,20 +71,7 @@ def draw_subsets(sectors, count=N_SUBSETS):
 
 
 def panel_means(raw, subsets, weights, blocked=None):
-    out = np.empty((len(subsets), len(METHODS), len(EXPONENTS)))
-    everyone = np.arange(raw.shape[1])
-    shared = prepare(raw, weights) if blocked is None else None
-    for s, members_list in enumerate(subsets.values()):
-        total = np.zeros((len(METHODS), len(EXPONENTS)))
-        for members in members_list:
-            others = np.setdiff1d(everyone, members)
-            local = shared
-            if local is None:
-                local = prepare(raw, np.where(blocked[:, members].any(axis=1), 0, weights))
-            data, moment, start_orders, active, ks = local
-            total += subset_block(data, moment, start_orders, members, others, active, ks)
-        out[s] = total / len(members_list)
-    return out
+    return fast.panel_means(raw, subsets, weights, EXPONENTS, blocked)
 
 
 def bootstrap_task(raw, subsets, blocked, variant, draw):
@@ -131,7 +87,7 @@ def deltas(means):
 def run_variant(name, code, raw, sectors, subsets, draws, blocked=None):
     n = len(raw)
     point = panel_means(raw, subsets, np.ones(n, dtype=np.int64), blocked)
-    boot = np.array(run_parallel(bootstrap_task, [(raw, subsets, blocked, code, b) for b in range(draws)]))
+    boot = np.array(run_parallel(bootstrap_task, [(raw, subsets, blocked, code, b) for b in range(draws)], 1))
     estimate, samples = deltas(point), deltas(boot)
     low, high = percentile_interval(samples)
     rows = []
@@ -225,7 +181,7 @@ def simulate(calibration, subsets, n, panels, per_size=100):
     reduced = {size: members[:per_size] for size, members in subsets.items()}
     rows = []
     for kind in ("student", "permuted"):
-        values = deltas(np.array(run_parallel(simulate_task, [(kind, calibration, reduced, n, d) for d in range(panels)])))
+        values = deltas(np.array(run_parallel(simulate_task, [(kind, calibration, reduced, n, d) for d in range(panels)], 1)))
         for s, size in enumerate(reduced):
             for d, pair in enumerate(("pca", "loo")):
                 sample = values[:, s, d, MAIN]

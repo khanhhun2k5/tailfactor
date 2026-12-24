@@ -4,6 +4,7 @@ import sys
 import numpy as np
 import pandas as pd
 
+from fease import fast
 from fease import kernels as K
 from fease.common import BLOCK, Timer, generator, run_parallel, save_summary, save_table, tail_count
 from fease.data import load_panels
@@ -13,6 +14,13 @@ EFFECTS = (0.0, 0.3, 0.5, 0.8)
 STRENGTHS = (0.0, 0.2)
 METHODS = ("oracle", "loo")
 LENGTH, SIZE, DF, LOADING, EDGES = 2103, 60, 5, 0.8, 10
+
+
+def bootstrap_asymmetry(data, refit_loo, block, uniforms):
+    k = tail_count(len(data))
+    if refit_loo:
+        return fast.bootstrap_loo_asymmetry(data, k, block, uniforms)
+    return K.bootstrap_asymmetry(data, False, k, block, uniforms)
 
 
 def max_statistics(estimate, draws):
@@ -34,7 +42,7 @@ def calibrate(effect, strength, method, repeat, draws):
     system, factor, nodes = simulate_panel(rng, effect, strength)
     refit = method == "loo"
     uniforms = rng.random((draws, LENGTH // BLOCK + 1))
-    estimate, samples = K.bootstrap_asymmetry(system + factor if refit else system, refit, tail_count(LENGTH), BLOCK, uniforms)
+    estimate, samples = bootstrap_asymmetry(system + factor if refit else system, refit, BLOCK, uniforms)
     error, maxima = max_statistics(estimate, samples)
     critical = np.quantile(maxima, 0.95)
     rejected = np.abs(estimate) > critical * error
@@ -54,7 +62,7 @@ def calibrate(effect, strength, method, repeat, draws):
 
 def real_chunk(data, refit, chunk, draws):
     uniforms = generator(SEED, 2, int(refit), chunk).random((draws, len(data) // BLOCK + 1))
-    return K.bootstrap_asymmetry(data, refit, tail_count(len(data)), BLOCK, uniforms)
+    return bootstrap_asymmetry(data, refit, BLOCK, uniforms)
 
 
 def adjusted_holm(values):

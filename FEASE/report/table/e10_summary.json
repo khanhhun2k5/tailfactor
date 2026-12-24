@@ -1,0 +1,12 @@
+{
+  "largest": {
+    "method": "pca",
+    "df": 5.0,
+    "p": 80,
+    "ratio": 1.0,
+    "tail_ratio": 1.1538399774134662,
+    "gap": -0.011803165182113884,
+    "corrected_gap": -0.004965585671332651
+  },
+  "max_corrected_gap_large_p": 0.0066415832525063
+}

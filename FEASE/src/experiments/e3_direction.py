@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import t
 
+from fease import fast
 from fease import kernels as K
 from fease.common import Timer, generator, run_parallel, save_summary, save_table
 
@@ -41,17 +42,7 @@ def draw_graph(rng, structure, p, effect):
 
 
 def large_sample_psi(residual, k):
-    p = residual.shape[1]
-    reference = np.sort(residual[:REFERENCE_ROWS], axis=0)
-    psi = np.empty((p, p))
-    for i in range(p):
-        partition = np.argpartition(residual[:, i], (k, len(residual) - k - 1))
-        rows = np.r_[partition[:k], partition[-k:]]
-        for j in range(p):
-            rank = np.searchsorted(reference[:, j], residual[rows, j], side="right") / len(reference)
-            psi[i, j] = np.abs(2 * rank - 1).mean()
-    np.fill_diagonal(psi, np.nan)
-    return psi
+    return fast.large_sample_psi(residual, k, np.ascontiguousarray(np.sort(residual[:REFERENCE_ROWS], axis=0).T))
 
 
 def regress_out(data, proxies):

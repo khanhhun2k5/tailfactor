@@ -19,7 +19,8 @@ FIGURES = ROOT / "report" / "figure"
 CHECKPOINTS = Path(os.environ.get("FEASE_CHECKPOINTS", Path.home() / ".cache" / "fease"))
 CHECKPOINT_PARTS = 25
 MINIMUM_PART = 12
-NUMERICAL_MODULES = ("common.py", "kernels.py", "limit.py")
+NUMERICAL_MODULES = ("common.py", "kernels.py", "fast.py", "limit.py")
+# Use workers=1 for tasks whose kernels already run on every core (fease.fast).
 WORKERS = int(os.environ.get("FEASE_WORKERS", max(1, (os.cpu_count() or 2) - 2)))
 BLOCK = 20
 

@@ -1,5 +1,8 @@
+from concurrent.futures import ThreadPoolExecutor
+
 import numpy as np
 from scipy.interpolate import PchipInterpolator
+from scipy.special import stdtr
 from scipy.stats import t
 
 
@@ -12,11 +15,12 @@ class LimitCurve:
         self.shocks = t.ppf(probabilities, df)
         self.overshoots = (1 - probabilities) ** (-1 / df)
         grid = np.concatenate([[0.0], np.geomspace(1e-4, 1e4, 500)])
-        self.interpolator = PchipInterpolator(np.log1p(grid * 100), [self.exact(x) for x in grid])
+        with ThreadPoolExecutor() as pool:
+            self.interpolator = PchipInterpolator(np.log1p(grid * 100), list(pool.map(self.exact, grid)))
 
     def exact(self, ratio):
         shifted = self.shocks[:, None] - ratio * self.overshoots[None, :]
-        response = np.abs(2 * t.cdf(shifted, self.df) - 1)
+        response = np.abs(2 * stdtr(self.df, shifted) - 1)
         return float(self.weights @ response @ self.weights)
 
     def __call__(self, ratio):

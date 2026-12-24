@@ -7,7 +7,8 @@ from pathlib import Path
 SOURCE = Path(__file__).resolve().parent / "src"
 
 EXPERIMENTS = ("e4_real_factor", "e1_collapse", "e3_direction", "e2_heterogeneous", "e5_common_volatility",
-               "e6_direction_power", "e7_sector", "e8_dimension")
+               "e6_direction_power", "e7_sector", "e8_dimension", "e9_robustness", "e10_diagnostics",
+               "e11_gaussian_reference")
 
 
 def main(names):
