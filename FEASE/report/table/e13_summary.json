@@ -1,0 +1,105 @@
+{
+  "seconds": 3673.5824240999937,
+  "draws": 999,
+  "panels": 200,
+  "pure_df": 5.506859037579153,
+  "strength": 0.20570493974674206,
+  "sizes_of_five": {
+    "overlap/loo/gaussian": {
+      "above": 0,
+      "inside": 5
+    },
+    "overlap/loo/gaussian_correlated": {
+      "above": 1,
+      "inside": 4
+    },
+    "overlap/loo/gaussian_correlated_volatility": {
+      "above": 0,
+      "inside": 4
+    },
+    "overlap/loo/student": {
+      "above": 0,
+      "inside": 2
+    },
+    "overlap/loo/student_correlated": {
+      "above": 0,
+      "inside": 4
+    },
+    "overlap/loo/student_volatility": {
+      "above": 0,
+      "inside": 0
+    },
+    "overlap/pca/gaussian": {
+      "above": 2,
+      "inside": 3
+    },
+    "overlap/pca/gaussian_correlated": {
+      "above": 2,
+      "inside": 2
+    },
+    "overlap/pca/gaussian_correlated_volatility": {
+      "above": 2,
+      "inside": 2
+    },
+    "overlap/pca/student": {
+      "above": 0,
+      "inside": 2
+    },
+    "overlap/pca/student_correlated": {
+      "above": 0,
+      "inside": 1
+    },
+    "overlap/pca/student_volatility": {
+      "above": 0,
+      "inside": 0
+    },
+    "psi/loo/gaussian": {
+      "above": 5,
+      "inside": 0
+    },
+    "psi/loo/gaussian_correlated": {
+      "above": 5,
+      "inside": 0
+    },
+    "psi/loo/gaussian_correlated_volatility": {
+      "above": 5,
+      "inside": 0
+    },
+    "psi/loo/student": {
+      "above": 2,
+      "inside": 3
+    },
+    "psi/loo/student_correlated": {
+      "above": 5,
+      "inside": 0
+    },
+    "psi/loo/student_volatility": {
+      "above": 4,
+      "inside": 1
+    },
+    "psi/pca/gaussian": {
+      "above": 5,
+      "inside": 0
+    },
+    "psi/pca/gaussian_correlated": {
+      "above": 5,
+      "inside": 0
+    },
+    "psi/pca/gaussian_correlated_volatility": {
+      "above": 5,
+      "inside": 0
+    },
+    "psi/pca/student": {
+      "above": 2,
+      "inside": 1
+    },
+    "psi/pca/student_correlated": {
+      "above": 3,
+      "inside": 1
+    },
+    "psi/pca/student_volatility": {
+      "above": 5,
+      "inside": 0
+    }
+  }
+}

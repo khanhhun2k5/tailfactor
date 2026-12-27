@@ -1,0 +1,90 @@
+{
+  "seconds": 1822.8114147999877,
+  "panels": 200,
+  "draws": 299,
+  "flagged_share": {
+    "gaussian": {
+      "drop_threshold": 0.02364843873831035,
+      "drop_matched": 0.04118719289903327
+    },
+    "gaussian_correlated": {
+      "drop_threshold": 0.022675939134569664,
+      "drop_matched": 0.04118719289903327
+    },
+    "gaussian_correlated_volatility": {
+      "drop_threshold": 0.028047590743382467,
+      "drop_matched": 0.04118719289903327
+    },
+    "student_factor_correlated": {
+      "drop_threshold": 0.023579965129180525,
+      "drop_matched": 0.04118719289903327
+    }
+  },
+  "observed_flagged_share": 0.04118719289903313,
+  "sizes_of_five": {
+    "clipped/overlap/loo": {
+      "above_three": 0,
+      "above_all": 0
+    },
+    "clipped/overlap/pca": {
+      "above_three": 2,
+      "above_all": 2
+    },
+    "clipped/psi/loo": {
+      "above_three": 5,
+      "above_all": 5
+    },
+    "clipped/psi/pca": {
+      "above_three": 5,
+      "above_all": 5
+    },
+    "drop_matched/overlap/loo": {
+      "above_three": 0,
+      "above_all": 0
+    },
+    "drop_matched/overlap/pca": {
+      "above_three": 2,
+      "above_all": 2
+    },
+    "drop_matched/psi/loo": {
+      "above_three": 5,
+      "above_all": 5
+    },
+    "drop_matched/psi/pca": {
+      "above_three": 5,
+      "above_all": 5
+    },
+    "drop_threshold/overlap/loo": {
+      "above_three": 0,
+      "above_all": 0
+    },
+    "drop_threshold/overlap/pca": {
+      "above_three": 2,
+      "above_all": 2
+    },
+    "drop_threshold/psi/loo": {
+      "above_three": 5,
+      "above_all": 5
+    },
+    "drop_threshold/psi/pca": {
+      "above_three": 5,
+      "above_all": 5
+    },
+    "free/overlap/loo": {
+      "above_three": 0,
+      "above_all": 0
+    },
+    "free/overlap/pca": {
+      "above_three": 2,
+      "above_all": 2
+    },
+    "free/psi/loo": {
+      "above_three": 5,
+      "above_all": 5
+    },
+    "free/psi/pca": {
+      "above_three": 5,
+      "above_all": 5
+    }
+  }
+}

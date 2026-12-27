@@ -1,0 +1,233 @@
+{
+  "diagnostics": {
+    "returns": {
+      "busiest_dates_share": 0.5238095238095238,
+      "dates_with_extremes": 653,
+      "square_autocorrelation": 0.14204830263635898
+    },
+    "innovations": {
+      "busiest_dates_share": 0.49523809523809526,
+      "dates_with_extremes": 785,
+      "square_autocorrelation": -0.008969809479998361
+    }
+  },
+  "sector_counts": {
+    "2018_2023": {
+      "one_factor": {
+        "psi": 25,
+        "pearson": 50,
+        "spearman": 48
+      },
+      "sector_factor": {
+        "psi": 25,
+        "pearson": 38,
+        "spearman": 38
+      },
+      "volatility_adjusted": {
+        "psi": 23,
+        "pearson": 47,
+        "spearman": 47
+      }
+    },
+    "2024_2026": {
+      "one_factor": {
+        "psi": 29,
+        "pearson": 46,
+        "spearman": 48
+      },
+      "sector_factor": {
+        "psi": 28,
+        "pearson": 45,
+        "spearman": 46
+      },
+      "volatility_adjusted": {
+        "psi": 31,
+        "pearson": 47,
+        "spearman": 49
+      }
+    },
+    "shared_one_factor": [
+      10,
+      33,
+      31
+    ]
+  },
+  "average_level": {
+    "before_psi": [
+      0.597935815202311,
+      0.5779880976847327,
+      0.6131883935743434
+    ],
+    "before_psi_same_sector": [
+      0.6297959059788664,
+      0.6094429780441025,
+      0.6439208335320652
+    ],
+    "before_psi_other_sector": [
+      0.5930582117283759,
+      0.5733355405106092,
+      0.6092285113313937
+    ],
+    "after_psi": [
+      0.5130737748487211,
+      0.5106056027228867,
+      0.5161841310042881
+    ],
+    "after_psi_same_sector": [
+      0.5373157032868084,
+      0.5319877252354792,
+      0.5460142534113229
+    ],
+    "after_psi_other_sector": [
+      0.5093624698435415,
+      0.5065829106505874,
+      0.5123956887466264
+    ],
+    "shock_df": 5.383860078814255,
+    "reference": [
+      0.5952639726022666,
+      0.5896049779188576,
+      0.6015607385410058
+    ]
+  },
+  "reference_levels": {
+    "gaussian": 0.507623463127927,
+    "gaussian_garch": 0.5883950268304974,
+    "gaussian_garch_common": 0.6265538537033648,
+    "student_garch": 0.5572194064783887
+  },
+  "directions": {
+    "raw": {
+      "method": "raw",
+      "draws": 10000,
+      "critical": 4.541688919067383,
+      "median_half_width": 0.3397136926651001,
+      "half_width_range": [
+        0.06960977613925934,
+        0.5602191090583801
+      ],
+      "max_abs_d": 0.3072651314448748,
+      "floor": 9.999000099990002e-05,
+      "pairs_at_floor": 0,
+      "rejected_max": 0,
+      "rejected_holm": 0,
+      "rejected_bh": 0,
+      "smallest_holm": 0.5309469053094691,
+      "smallest_p_max": 0.1508849115088491,
+      "smallest": [
+        {
+          "stock_i": "GEX",
+          "stock_j": "HPG",
+          "d": -0.275287004958902,
+          "p_max": 0.1508849115088491
+        },
+        {
+          "stock_i": "DXG",
+          "stock_j": "PDR",
+          "d": -0.3072651314448748,
+          "p_max": 0.1855814418558144
+        },
+        {
+          "stock_i": "CII",
+          "stock_j": "FPT",
+          "d": -0.26879967393519466,
+          "p_max": 0.3595640435956404
+        },
+        {
+          "stock_i": "DIG",
+          "stock_j": "MWG",
+          "d": -0.29612458392772256,
+          "p_max": 0.36636336366363365
+        },
+        {
+          "stock_i": "DGW",
+          "stock_j": "FPT",
+          "d": -0.24042184634196062,
+          "p_max": 0.37096290370962903
+        }
+      ]
+    },
+    "loo": {
+      "method": "loo",
+      "draws": 10000,
+      "critical": 4.462109088897705,
+      "median_half_width": 0.3504834473133087,
+      "half_width_range": [
+        0.08349032700061798,
+        0.5309306979179382
+      ],
+      "max_abs_d": 0.28887303851640517,
+      "floor": 9.999000099990002e-05,
+      "pairs_at_floor": 0,
+      "rejected_max": 0,
+      "rejected_holm": 0,
+      "rejected_bh": 0,
+      "smallest_holm": 1.0,
+      "smallest_p_max": 0.34956504349565043,
+      "smallest": [
+        {
+          "stock_i": "DGW",
+          "stock_j": "PC1",
+          "d": -0.2720603219889955,
+          "p_max": 0.34956504349565043
+        },
+        {
+          "stock_i": "KBC",
+          "stock_j": "PNJ",
+          "d": 0.28887303851640517,
+          "p_max": 0.6387361263873612
+        },
+        {
+          "stock_i": "DIG",
+          "stock_j": "NLG",
+          "d": -0.21476122546022683,
+          "p_max": 0.9102089791020898
+        },
+        {
+          "stock_i": "PDR",
+          "stock_j": "HSG",
+          "d": 0.21462536512465194,
+          "p_max": 0.9331066893310669
+        },
+        {
+          "stock_i": "VHM",
+          "stock_j": "NKG",
+          "d": -0.23103050064533662,
+          "p_max": 0.9443055694430557
+        }
+      ]
+    }
+  },
+  "ordering": {
+    "assets": 100,
+    "halves": [
+      600,
+      601
+    ],
+    "k": 9,
+    "loading_stability": 0.6986667482512571,
+    "change_80_minus_20": {
+      "raw": {
+        "value": 0.11786845013377334,
+        "low": -3.969148433656316e-05,
+        "high": 0.19572354748509843
+      },
+      "pca": {
+        "value": 0.10672119028231625,
+        "low": -0.045750074773783914,
+        "high": 0.13841720435935126
+      },
+      "loo": {
+        "value": 0.0871391532629043,
+        "low": -0.048628819014836726,
+        "high": 0.1519762108770521
+      }
+    },
+    "selection_margin_bound_p60": 0.008620689655172414,
+    "coefficient_error": 0.06804138174397717
+  },
+  "seconds": 2252.7953772000037,
+  "draws": 999,
+  "sensitivity_draws": 299,
+  "panels": 200
+}

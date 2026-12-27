@@ -1,0 +1,63 @@
+{
+  "seconds": 297.16575609998836,
+  "draws": 999,
+  "panels": 200,
+  "sectors": {
+    "Bất động sản": {
+      "stocks": 14,
+      "groups": {
+        "group_3": 100,
+        "group_4": 100,
+        "group_5": 100,
+        "whole_sector": 91
+      },
+      "mean_loading": 0.38218188084833826,
+      "loading_range": [
+        0.15806256091727225,
+        0.607997790140441
+      ]
+    },
+    "Ngân hàng": {
+      "stocks": 10,
+      "groups": {
+        "group_3": 100,
+        "group_4": 100,
+        "group_5": 100,
+        "whole_sector": 45
+      },
+      "mean_loading": 0.5127933463459108,
+      "loading_range": [
+        0.20667686431018045,
+        0.729160759298912
+      ]
+    },
+    "Tiêu dùng": {
+      "stocks": 10,
+      "groups": {
+        "group_3": 100,
+        "group_4": 100,
+        "group_5": 100,
+        "whole_sector": 45
+      },
+      "mean_loading": 0.28893324425783573,
+      "loading_range": [
+        0.13374254774885205,
+        0.4206470897911444
+      ]
+    },
+    "Năng lượng": {
+      "stocks": 8,
+      "groups": {
+        "group_3": 56,
+        "group_4": 70,
+        "group_5": 56,
+        "whole_sector": 28
+      },
+      "mean_loading": 0.3932879936016574,
+      "loading_range": [
+        0.03947989250098245,
+        0.6827878026892956
+      ]
+    }
+  }
+}

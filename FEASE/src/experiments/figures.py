@@ -31,10 +31,12 @@ def interval(ax, x, low, high, color, horizontal=False):
     draw(x, low, high, color=color, lw=1.3, zorder=2)
 
 
-def collapse(method, name):
+COLLAPSE_DFS = (3, 5)
+
+
+def collapse(method, name, dfs=COLLAPSE_DFS):
     data = table("e1_collapse").query("method == @method")
-    dfs = sorted(data.df.unique())
-    fig, axes = plt.subplots(len(dfs), 2, figsize=(WIDTH, 2.0 * len(dfs)), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(len(dfs), 2, figsize=(WIDTH, 2.3 * len(dfs)), sharey=True, squeeze=False)
     for row, df in zip(axes, dfs):
         block = data[data.df == df]
         for color, (p, rows) in zip(SEQUENCE, block.groupby("p")):
@@ -59,7 +61,7 @@ def collapse(method, name):
     order = [i for i, l in enumerate(labels) if l != "Limit"] + [labels.index("Limit")]
     fig.legend([handles[i] for i in order], [f"p = {labels[i]}" if labels[i] != "Limit" else "Limit G(λ)" for i in order],
                ncol=7, loc="upper center", columnspacing=1.2, handlelength=1.5)
-    finish(fig, name, (0, 0, 1, 0.965))
+    finish(fig, name, (0, 0, 1, 0.94))
 
 
 def heterogeneous():

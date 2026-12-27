@@ -1,0 +1,22 @@
+{
+  "seconds": 857.9768402000045,
+  "panels": 200,
+  "sizes_of_five": {
+    "overlap/loo": {
+      "above_free": 1,
+      "above_clipped": 0
+    },
+    "overlap/pca": {
+      "above_free": 0,
+      "above_clipped": 0
+    },
+    "psi/loo": {
+      "above_free": 5,
+      "above_clipped": 5
+    },
+    "psi/pca": {
+      "above_free": 3,
+      "above_clipped": 5
+    }
+  }
+}
