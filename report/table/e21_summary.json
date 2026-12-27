@@ -1,0 +1,7 @@
+{
+  "extremes_near_limit": 0.5327380952380952,
+  "near_limit_selected_calm": 0.8675,
+  "near_limit_selected_volatile": 0.045712986126904706,
+  "configurations": 96,
+  "constant_half_inside": 79
+}

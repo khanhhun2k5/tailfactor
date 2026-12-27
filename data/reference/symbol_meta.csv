@@ -1,0 +1,61 @@
+symbol,sector,exchange,listing_date,sort_order
+VCB,Banks,HOSE,,1
+BID,Banks,HOSE,,2
+CTG,Banks,HOSE,,3
+TCB,Banks,HOSE,2018-06-04,4
+MBB,Banks,HOSE,,5
+STB,Banks,HOSE,2006-07-12,6
+VPB,Banks,HOSE,2017-08-17,7
+HDB,Banks,HOSE,,8
+EIB,Banks,HOSE,,9
+TPB,Banks,HOSE,,10
+VIC,Real estate,HOSE,,11
+VHM,Real estate,HOSE,2018-05-17,12
+NVL,Real estate,HOSE,2016-12-28,13
+KDH,Real estate,HOSE,,14
+CII,Real estate,HOSE,,15
+VRE,Real estate,HOSE,,16
+DXG,Real estate,HOSE,,17
+PDR,Real estate,HOSE,,18
+DIG,Real estate,HOSE,,19
+KBC,Real estate,HOSE,,20
+TCH,Real estate,HOSE,,21
+NLG,Real estate,HOSE,,22
+HDG,Real estate,HOSE,,23
+HDC,Real estate,HOSE,,24
+VNM,Consumer goods,HOSE,,25
+MSN,Consumer goods,HOSE,,26
+SAB,Consumer goods,HOSE,2016-12-06,27
+MWG,Consumer goods,HOSE,2014-07-14,28
+FRT,Consumer goods,HOSE,,29
+DGW,Consumer goods,HOSE,,30
+PNJ,Consumer goods,HOSE,,31
+VHC,Consumer goods,HOSE,,32
+TCM,Consumer goods,HOSE,,33
+ANV,Consumer goods,HOSE,,34
+GAS,Energy,HOSE,,35
+PLX,Energy,HOSE,2017-04-21,36
+GEX,Energy,HOSE,,37
+POW,Energy,HOSE,,38
+PVD,Energy,HOSE,,39
+PVT,Energy,HOSE,,40
+PC1,Energy,HOSE,,41
+REE,Energy,HOSE,,42
+HPG,Steel,HOSE,2007-11-15,43
+NKG,Steel,HOSE,,44
+HSG,Steel,HOSE,,45
+DGC,Chemicals,HOSE,,46
+DCM,Chemicals,HOSE,,47
+DPM,Chemicals,HOSE,,48
+VJC,Industrials,HOSE,,49
+VSC,Industrials,HOSE,,50
+HAH,Industrials,HOSE,,51
+GMD,Industrials,HOSE,,52
+CTD,Industrials,HOSE,,53
+FPT,Technology,HOSE,,54
+SSI,Securities,HOSE,,55
+VCI,Securities,HOSE,,56
+HCM,Securities,HOSE,,57
+FTS,Securities,HOSE,,58
+CTS,Securities,HOSE,,59
+HAG,Agriculture,HOSE,,60

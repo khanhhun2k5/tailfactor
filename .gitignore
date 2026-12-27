@@ -1,31 +1,10 @@
-# Python caches
 __pycache__/
-.pytest_cache/
 *.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
 
-# LaTeX build intermediates
-*.abs
-*.aux
-*.blg
-*.fdb_latexmk
-*.fls
-*.log
-*.out
-*.synctex.gz
-
-# Graphify cache and local build state
-/graphify-out/*
-!/graphify-out/GRAPH_REPORT.md
-!/graphify-out/graph.html
-!/graphify-out/graph.json
-
-# Market data (subject to the provider's terms) and third-party papers
-/FEASE/data/raw/
-/FEASE/data/processed/panels.npz
-/Tài liệu tham khảo/
-
-# Local manuscript backups and review notes
-/manuscript/backup_*/
-/manuscript/figures_cu_*.zip
-/manuscript/phan_bien_*
-/manuscript/sua_bai_*/
+data/raw/
+data/processed/panels.npz

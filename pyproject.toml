@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tailfactor"
+version = "0.1.0"
+description = "Finite-size effects of factor removal on extremal dependence"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [{ name = "Khanh Huong Pham" }, { name = "Anh Tu Tran" }]
+keywords = ["extreme value theory", "factor models", "tail dependence", "econophysics"]
+dependencies = ["arch", "joblib", "matplotlib", "numba", "numpy", "pandas", "scipy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["tailfactor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

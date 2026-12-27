@@ -1,0 +1,230 @@
+{
+  "panels": 200,
+  "verdict": {
+    "overlap/copula/loo": {
+      "3": "inside",
+      "5": "interval below",
+      "10": "interval below",
+      "20": "interval below",
+      "30": "interval below"
+    },
+    "overlap/copula/pca": {
+      "3": "interval below",
+      "5": "interval below",
+      "10": "interval below",
+      "20": "interval below",
+      "30": "interval below"
+    },
+    "overlap/factor_shuffled/loo": {
+      "3": "inside",
+      "5": "interval below",
+      "10": "inside",
+      "20": "inside",
+      "30": "inside"
+    },
+    "overlap/factor_shuffled/pca": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "inside"
+    },
+    "overlap/observed/loo": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "inside"
+    },
+    "overlap/observed/pca": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "inside"
+    },
+    "overlap/permuted/loo": {
+      "3": "inside",
+      "5": "interval below",
+      "10": "inside",
+      "20": "inside",
+      "30": "interval below"
+    },
+    "overlap/permuted/pca": {
+      "3": "interval below",
+      "5": "inside",
+      "10": "inside",
+      "20": "interval below",
+      "30": "interval below"
+    },
+    "overlap/pseudo_sector/loo": {
+      "3": "inside",
+      "5": "interval below",
+      "10": "inside",
+      "20": "inside",
+      "30": "interval below"
+    },
+    "overlap/pseudo_sector/pca": {
+      "3": "interval below",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "interval below"
+    },
+    "overlap/rebuilt/loo": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "inside"
+    },
+    "overlap/rebuilt/pca": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "inside"
+    },
+    "overlap/sector/loo": {
+      "3": "inside",
+      "5": "interval below",
+      "10": "inside",
+      "20": "inside",
+      "30": "interval below"
+    },
+    "overlap/sector/pca": {
+      "3": "interval below",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "interval below"
+    },
+    "overlap/signs/loo": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "interval below"
+    },
+    "overlap/signs/pca": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "interval below"
+    },
+    "psi/copula/loo": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "interval above",
+      "30": "interval above"
+    },
+    "psi/copula/pca": {
+      "3": "interval below",
+      "5": "inside",
+      "10": "inside",
+      "20": "interval above",
+      "30": "interval above"
+    },
+    "psi/factor_shuffled/loo": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "inside"
+    },
+    "psi/factor_shuffled/pca": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "inside"
+    },
+    "psi/observed/loo": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "inside"
+    },
+    "psi/observed/pca": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "inside"
+    },
+    "psi/permuted/loo": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "interval above",
+      "30": "interval above"
+    },
+    "psi/permuted/pca": {
+      "3": "interval below",
+      "5": "inside",
+      "10": "inside",
+      "20": "interval above",
+      "30": "interval above"
+    },
+    "psi/pseudo_sector/loo": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "interval above",
+      "30": "interval above"
+    },
+    "psi/pseudo_sector/pca": {
+      "3": "interval below",
+      "5": "inside",
+      "10": "inside",
+      "20": "interval above",
+      "30": "interval above"
+    },
+    "psi/rebuilt/loo": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "inside"
+    },
+    "psi/rebuilt/pca": {
+      "3": "inside",
+      "5": "inside",
+      "10": "inside",
+      "20": "inside",
+      "30": "inside"
+    },
+    "psi/sector/loo": {
+      "3": "inside",
+      "5": "inside",
+      "10": "interval above",
+      "20": "interval above",
+      "30": "interval above"
+    },
+    "psi/sector/pca": {
+      "3": "interval below",
+      "5": "inside",
+      "10": "inside",
+      "20": "interval above",
+      "30": "interval above"
+    },
+    "psi/signs/loo": {
+      "3": "interval above",
+      "5": "interval above",
+      "10": "interval above",
+      "20": "interval above",
+      "30": "interval above"
+    },
+    "psi/signs/pca": {
+      "3": "inside",
+      "5": "interval above",
+      "10": "interval above",
+      "20": "interval above",
+      "30": "interval above"
+    }
+  },
+  "seconds": 968.8778600000078
+}
