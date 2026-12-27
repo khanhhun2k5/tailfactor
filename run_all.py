@@ -11,7 +11,7 @@ EXPERIMENTS = ("e4_real_factor", "e1_collapse", "e3_direction", "e2_heterogeneou
                "e11_gaussian_reference", "e12_sector_factor", "e13_reference_checks", "e14_price_limits",
                "e15_unequal_direction", "e16_raw_returns", "e17_matched_limits", "e18_heavy_factor",
                "e19_factor_conditions", "e20_descriptive_checks", "e21_text_checks",
-               "e22_empirical_margins", "e23_slope_correction")
+               "e22_empirical_margins", "e23_slope_correction", "e24_single_stock")
 
 
 def main(names):

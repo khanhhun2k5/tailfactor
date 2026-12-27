@@ -4,6 +4,7 @@
 
 [![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Tests: pytest](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)](tests)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 TailFactor measures how removing an estimated common factor changes the dependence between extreme returns. It contains the estimators, the simulations and the stock analysis behind the paper *Finite-Size Effects of Factor Removal on Extremal Dependence in Stock Returns*.
 
@@ -25,7 +26,7 @@ A factor estimated from a group of assets contains the shocks of those assets. S
 TailFactor was developed and tested with Python 3.13.
 
 ```bash
-git clone https://github.com/khanhhun2k5/finite-size-factor-ease.git tailfactor
+git clone https://github.com/khanhhun2k5/tailfactor.git
 cd tailfactor
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -116,6 +117,7 @@ The full run takes more than 15 hours; `e3_direction` and `e4_real_factor` accou
 | `e21_text_checks` | Counts quoted in the text | Sections 3 and 4 |
 | `e22_empirical_margins` | Are the heavy tails of single stocks sufficient? | Tables 2, S18 |
 | `e23_slope_correction` | Why does λ overstate differences between pairs? | Table S19 |
+| `e24_single_stock` | Does a single stock drive the sector concentration? | Table S1 |
 
 ## Data
 
@@ -171,7 +173,8 @@ If you use this code, please cite the paper:
   author = {Pham, Khanh Huong and Tran, Anh Tu},
   title  = {Finite-Size Effects of Factor Removal on Extremal Dependence in Stock Returns},
   year   = {2026},
-  note   = {Manuscript, Hanoi University of Science and Technology}
+  note   = {Manuscript, Hanoi University of Science and Technology},
+  url    = {https://github.com/khanhhun2k5/tailfactor}
 }
 ```
 
@@ -179,4 +182,4 @@ The two-sided coefficient and the EASE algorithm were introduced by Gnecco, Mein
 
 ## License
 
-No license has been chosen yet, so all rights are reserved. Please open an issue to ask about reuse.
+The code is released under the [MIT License](LICENSE). The market data are not covered by this license and remain subject to the provider's terms.

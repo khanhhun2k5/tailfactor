@@ -7,6 +7,8 @@ name = "tailfactor"
 version = "0.1.0"
 description = "Finite-size effects of factor removal on extremal dependence"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13"
 authors = [{ name = "Khanh Huong Pham" }, { name = "Anh Tu Tran" }]
 keywords = ["extreme value theory", "factor models", "tail dependence", "econophysics"]
